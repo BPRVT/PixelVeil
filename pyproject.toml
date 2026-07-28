@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixelveil"
+version = "1.0.0"
+description = "Hide text or files inside PNG images using LSB steganography, with optional AES encryption."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "PixelVeil contributors" }]
+keywords = ["steganography", "lsb", "png", "encryption", "aes", "security", "cli", "flask"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "cryptography>=41.0.0",
+    "Flask>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.urls]
+Homepage = "https://github.com/yourname/pixelveil"
+Repository = "https://github.com/yourname/pixelveil"
+
+[project.scripts]
+pixelveil = "pixelveil.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pixelveil*"]
+
+[tool.setuptools.package-data]
+"pixelveil.web" = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

@@ -1,0 +1,165 @@
+:root {
+  --bg: #0f1117;
+  --bg-soft: #171a24;
+  --card: #1c2030;
+  --border: #2a3042;
+  --text: #e7e9f0;
+  --muted: #99a0b3;
+  --primary: #6d5efc;
+  --primary-2: #9d7bff;
+  --accent: #3ad6c0;
+  --danger: #ff6b6b;
+  --radius: 16px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 50% -10%, #23264a 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* ---- Hero ---- */
+.hero { text-align: center; margin-bottom: 2rem; }
+.logo { font-size: 2.6rem; }
+.hero h1 {
+  font-size: 2.75rem;
+  margin: 0.25rem 0 0.4rem;
+  background: linear-gradient(90deg, var(--primary-2), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -1px;
+}
+.tagline { color: var(--muted); max-width: 34rem; margin: 0 auto; }
+
+/* ---- Cards layout ---- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card), var(--bg-soft));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 1.1rem;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pill {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ---- Drop zone ---- */
+.drop {
+  position: relative;
+  display: block;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.015);
+}
+.drop:hover { border-color: var(--primary); }
+.drop.dragging { border-color: var(--accent); background: rgba(58, 214, 192, 0.08); }
+.drop.has-file { border-style: solid; border-color: var(--accent); }
+.drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop-text { color: var(--muted); pointer-events: none; }
+.drop-text small { color: #6f7690; }
+
+/* ---- Fields ---- */
+.field { display: block; margin-bottom: 1rem; }
+.field > span { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.field small { color: #6f7690; }
+
+textarea, input[type="password"] {
+  width: 100%;
+  background: #10131d;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+}
+textarea:focus, input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(109, 94, 252, 0.2);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s, filter 0.2s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; }
+.btn-secondary { background: #232838; color: var(--text); border: 1px solid var(--border); }
+.btn:hover { filter: brightness(1.08); }
+
+/* ---- Alerts ---- */
+.alert {
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+.alert-error { background: rgba(255, 107, 107, 0.12); border-color: rgba(255, 107, 107, 0.4); }
+.alert-success { background: rgba(58, 214, 192, 0.1); border-color: rgba(58, 214, 192, 0.4); }
+.revealed {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #10131d;
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin: 0.6rem 0 0;
+  font-family: "Consolas", monospace;
+}
+
+footer { text-align: center; margin-top: 2.5rem; color: #6f7690; font-size: 0.85rem; }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelVeil — hide secrets in plain sight</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="logo">🖼️🔒</div>
+      <h1>PixelVeil</h1>
+      <p class="tagline">Hide a secret message inside a PNG — invisible to the eye, optionally locked with a password.</p>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if revealed_message is defined %}
+      <div class="alert alert-success">
+        <strong>Revealed message{% if was_encrypted %} 🔓 (decrypted){% endif %}:</strong>
+        <pre class="revealed">{{ revealed_message }}</pre>
+      </div>
+    {% endif %}
+
+    <div class="cards">
+      <!-- ENCODE -->
+      <section class="card">
+        <h2><span class="pill">1</span> Hide a secret</h2>
+        <form action="{{ url_for('encode_route') }}" method="post" enctype="multipart/form-data">
+          <label class="drop" id="encode-drop">
+            <input type="file" name="image" accept="image/png,image/*" required />
+            <span class="drop-text">Drag &amp; drop a PNG here<br /><small>or click to browse</small></span>
+          </label>
+
+          <label class="field">
+            <span>Secret message</span>
+            <textarea name="message" rows="4" placeholder="Type the message to hide…" required></textarea>
+          </label>
+
+          <label class="field">
+            <span>Password <small>(optional — enables AES encryption)</small></span>
+            <input type="password" name="password" placeholder="Leave blank for no encryption" autocomplete="new-password" />
+          </label>
+
+          <button type="submit" class="btn btn-primary">Encode &amp; download →</button>
+        </form>
+      </section>
+
+      <!-- DECODE -->
+      <section class="card">
+        <h2><span class="pill">2</span> Reveal a secret</h2>
+        <form action="{{ url_for('decode_route') }}" method="post" enctype="multipart/form-data">
+          <label class="drop" id="decode-drop">
+            <input type="file" name="image" accept="image/png,image/*" required />
+            <span class="drop-text">Drag &amp; drop an encoded PNG<br /><small>or click to browse</small></span>
+          </label>
+
+          <label class="field">
+            <span>Password <small>(if the payload is encrypted)</small></span>
+            <input type="password" name="password" placeholder="Leave blank if none" autocomplete="off" />
+          </label>
+
+          <button type="submit" class="btn btn-secondary">Decode →</button>
+        </form>
+      </section>
+    </div>
+
+    <footer>
+      <p>Built with LSB steganography + AES-256-GCM. Your files are processed in memory and never stored.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Show the chosen filename inside each drop zone.
+    document.querySelectorAll('.drop input[type=file]').forEach(function (input) {
+      const zone = input.closest('.drop');
+      const text = zone.querySelector('.drop-text');
+      const original = text.innerHTML;
+      input.addEventListener('change', function () {
+        text.textContent = input.files.length ? input.files[0].name : '';
+        if (!input.files.length) text.innerHTML = original;
+        zone.classList.toggle('has-file', input.files.length > 0);
+      });
+      ['dragover', 'dragenter'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('dragging'); }));
+      ['dragleave', 'drop'].forEach(e => zone.addEventListener(e, () => zone.classList.remove('dragging')));
+    });
+  </script>
+</body>
+</html>
